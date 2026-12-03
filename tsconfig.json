@@ -17,6 +17,7 @@
     "scripts/**/*",
     "app/src/**/*",
     "graphics-app/src/**/*",
-    "teleprompter-app/src/**/*"
+    "teleprompter-app/src/**/*",
+    "opening-title-app/src/**/*"
   ]
 }

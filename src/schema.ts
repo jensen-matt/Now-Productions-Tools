@@ -9,6 +9,9 @@ export const lowerThirdSchema = z.object({
 	company: z.string(),
 	// Plate width in px. Leave unset to auto-fit the content (default).
 	width: z.number().min(200).max(1700).optional(),
+	// Output frame rate. Leave unset for the project default (config.ts).
+	// Animation timing is in seconds, so any rate plays at the same speed.
+	fps: z.number().positive().optional(),
 });
 
 export type LowerThirdProps = z.infer<typeof lowerThirdSchema>;

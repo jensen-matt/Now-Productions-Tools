@@ -9,7 +9,8 @@
     "app:build": "vite build --config app/vite.config.ts",
     "graphics:build": "vite build --config graphics-app/vite.config.ts",
     "teleprompter:build": "vite build --config teleprompter-app/vite.config.ts",
-    "app": "npm run app:build && npm run graphics:build && npm run teleprompter:build && node app/server.mjs"
+    "opening-title:build": "vite build --config opening-title-app/vite.config.ts",
+    "app": "npm run app:build && npm run graphics:build && npm run teleprompter:build && npm run opening-title:build && node app/server.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

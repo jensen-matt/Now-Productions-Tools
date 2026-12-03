@@ -22,10 +22,42 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(__dirname, "dist");
 const graphicsDistDir = path.join(__dirname, "..", "graphics-app", "dist");
 const teleprompterDistDir = path.join(__dirname, "..", "teleprompter-app", "dist");
+const openingTitleDistDir = path.join(__dirname, "..", "opening-title-app", "dist");
 const landingPath = path.join(__dirname, "landing.html");
 const toolsConfigPath = path.join(__dirname, "tools.json");
 const publicDir = path.join(__dirname, "..", "public");
 const PORT = process.env.PORT || 4000;
+
+// The Opening Title Generator draws its title in the browser, so it needs
+// ServiceNow Sans Bold there. Rather than fetching it from servicenow.com,
+// the server hands browsers the copy installed on this machine.
+const FONT_DIRS = [
+	"/Library/Fonts/Managed",
+	"/Library/Fonts",
+	path.join(os.homedir(), "Library", "Fonts"),
+	"/System/Library/Fonts",
+	"C:\\Windows\\Fonts",
+	path.join(os.homedir(), "AppData", "Local", "Microsoft", "Windows", "Fonts"),
+];
+
+function findInstalledFont() {
+	// Matches ServiceNowSans-Bold.ttf and font-manager copies like
+	// ServiceNowSans-Bold_3316267867.ttf — not BoldItalic or DisplayBold.
+	const pattern = /^ServiceNowSans-Bold(_\d+)?\.(ttf|otf|woff2?)$/i;
+	for (const dir of FONT_DIRS) {
+		let names;
+		try {
+			names = fs.readdirSync(dir);
+		} catch {
+			continue;
+		}
+		const match = names.find((n) => pattern.test(n));
+		if (match) return path.join(dir, match);
+	}
+	return null;
+}
+
+const brandBoldFontPath = findInstalledFont();
 
 const GRAPHIC_COMPOSITION_IDS = {
 	title: "TitleCard",
@@ -112,8 +144,31 @@ function registerDownload(outputLocation) {
 	return { token, filename: path.basename(outputLocation) };
 }
 
+// Lower Third Generator's global render settings. The NTSC rates use their
+// exact fractional values (e.g. 30000/1001) so editors read them as true
+// 29.97 rather than 29.970000.
+const LOWER_THIRD_FPS = {
+	"23.976": 24000 / 1001,
+	"24": 24,
+	"25": 25,
+	"29.97": 30000 / 1001,
+	"30": 30,
+	"59.94": 60000 / 1001,
+};
+// The composition is laid out at 1920×1080; 4K renders it at 2× scale.
+const LOWER_THIRD_SCALE = { "1080p": 1, "4K": 2 };
+
 app.post("/api/render", async (req, res) => {
-	const { name, title, title2, company, width } = req.body ?? {};
+	const { name, title, title2, company, width, fps = "30", resolution = "1080p" } = req.body ?? {};
+
+	if (!Object.hasOwn(LOWER_THIRD_FPS, fps)) {
+		res.status(400).json({ error: `Unsupported frame rate: ${fps}` });
+		return;
+	}
+	if (!Object.hasOwn(LOWER_THIRD_SCALE, resolution)) {
+		res.status(400).json({ error: `Unsupported resolution: ${resolution}` });
+		return;
+	}
 
 	if (typeof name !== "string" || !name.trim()) {
 		res.status(400).json({ error: "name is required" });
@@ -140,8 +195,10 @@ app.post("/api/render", async (req, res) => {
 				title2: typeof title2 === "string" ? title2 : "",
 				company: typeof company === "string" ? company : "",
 				width: typeof width === "number" && Number.isFinite(width) ? width : undefined,
+				fps: LOWER_THIRD_FPS[fps],
 			},
 			outputLocation,
+			scale: LOWER_THIRD_SCALE[resolution],
 			onProgress: (progress) => {
 				res.write(JSON.stringify({ type: "progress", progress }) + "\n");
 			},
@@ -300,6 +357,15 @@ app.post("/api/download-zip", (req, res) => {
 	archive.finalize();
 });
 
+app.get("/fonts/servicenow-sans-bold", (_req, res) => {
+	if (!brandBoldFontPath) {
+		res.status(404).send("ServiceNow Sans Bold is not installed on this server.");
+		return;
+	}
+	res.setHeader("Cache-Control", "public, max-age=86400");
+	res.sendFile(brandBoldFontPath);
+});
+
 app.get("/", (_req, res) => {
 	res.sendFile(landingPath);
 });
@@ -333,9 +399,20 @@ app.get("/teleprompter/*", (_req, res) => {
 	res.sendFile(path.join(teleprompterDistDir, "index.html"));
 });
 
+app.use("/opening-title", express.static(openingTitleDistDir));
+app.get("/opening-title/*", (_req, res) => {
+	res.sendFile(path.join(openingTitleDistDir, "index.html"));
+});
+
 app.listen(PORT, () => {
 	console.log(`NowProductions Tools running at http://localhost:${PORT}`);
 	console.log(`  Lower Third Generator:  http://localhost:${PORT}/lower-third`);
 	console.log(`  Graphics Generator:     http://localhost:${PORT}/graphics`);
 	console.log(`  Teleprompter Formatter: http://localhost:${PORT}/teleprompter`);
+	console.log(`  Opening Title Generator: http://localhost:${PORT}/opening-title`);
+	console.log(
+		brandBoldFontPath
+			? `  ServiceNow Sans Bold:   ${brandBoldFontPath}`
+			: "  ServiceNow Sans Bold:   NOT FOUND on this server — opening titles will use a fallback font",
+	);
 });

@@ -23,12 +23,16 @@ function getBundleLocation() {
 }
 
 /**
- * @param {{ compositionId: string, inputProps: Record<string, unknown>, outputLocation: string, onProgress?: (progress: number) => void }} options
+ * @param {{ compositionId: string, inputProps: Record<string, unknown>, outputLocation: string, scale?: number, onProgress?: (progress: number) => void }} options
+ *   scale: output size multiplier — 2 renders a 1920×1080 composition at
+ *   3840×2160, re-rasterizing text and vectors at full resolution rather
+ *   than upscaling pixels.
  */
 export async function renderComposition({
 	compositionId,
 	inputProps,
 	outputLocation,
+	scale = 1,
 	onProgress,
 }) {
 	const bundleLocation = await getBundleLocation();
@@ -48,6 +52,7 @@ export async function renderComposition({
 		imageFormat: "png",
 		outputLocation,
 		inputProps,
+		scale,
 		muted: true,
 		// Remotion's default concurrency spreads frames across several
 		// parallel browser tabs (tied to CPU core count). Different tabs can

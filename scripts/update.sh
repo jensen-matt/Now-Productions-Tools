@@ -23,6 +23,7 @@ echo "→ Building apps..."
 npm run app:build
 npm run graphics:build
 npm run teleprompter:build
+npm run opening-title:build
 
 echo "→ Restarting pm2 process '$PM2_NAME'..."
 if pm2 describe "$PM2_NAME" > /dev/null 2>&1; then

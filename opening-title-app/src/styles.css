@@ -1,0 +1,129 @@
+@import "../../shared/theme.css";
+
+/* ServiceNow Sans Bold is only used for the title drawn on the canvas —
+   the page itself uses the shared theme's fonts like the other tools.
+   A copy installed on the viewer's computer wins; otherwise the browser
+   gets the copy installed on the server (see /fonts route in server.mjs). */
+@font-face {
+	font-family: "ServiceNow Sans";
+	src:
+		local("ServiceNow Sans Bold"),
+		local("ServiceNowSans-Bold"),
+		url("/fonts/servicenow-sans-bold");
+	font-weight: 700;
+	font-display: block;
+}
+
+.hint {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.hint-warn {
+	color: var(--danger);
+}
+
+button.text-button {
+	background: none;
+	border: none;
+	padding: 0;
+	font-size: inherit;
+	color: var(--ink);
+	text-decoration: underline;
+	align-self: auto;
+}
+
+.ot-options {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 12px 24px;
+	margin-top: 8px;
+}
+
+.ot-checks {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.roster-input label.checkbox-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.checkbox-row input[type="checkbox"] {
+	width: 15px;
+	height: 15px;
+	accent-color: var(--accent);
+}
+
+.ot-selects {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.roster-input label.ot-select {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.ot-select select {
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	color: var(--ink);
+	padding: 7px 10px;
+	font-family: inherit;
+	font-size: 14px;
+	max-width: 220px;
+}
+
+.ot-select select:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.ot-stage {
+	position: relative;
+	aspect-ratio: 16 / 9;
+}
+
+.ot-stage canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+.ot-transport {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 16px;
+}
+
+.ot-transport button {
+	align-self: center;
+	min-width: 72px;
+}
+
+.ot-transport input[type="range"] {
+	flex: 1;
+	accent-color: var(--accent);
+}
+
+.ot-time {
+	font-size: 13px;
+	color: var(--muted);
+	min-width: 120px;
+	text-align: right;
+}

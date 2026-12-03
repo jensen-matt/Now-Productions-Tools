@@ -1,1 +1,29 @@
 @import "../../shared/theme.css";
+
+/* Global resolution / frame rate for the whole batch. */
+.render-setting {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.render-setting select {
+	background: var(--paper);
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	color: var(--ink);
+	padding: 8px 10px;
+	font-family: inherit;
+	font-size: 14px;
+}
+
+.render-setting select:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.render-setting select:disabled {
+	opacity: 0.5;
+}

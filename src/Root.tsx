@@ -1,6 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
-import { DURATION_FRAMES, FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "./config";
+import { DURATION_FRAMES, DURATION_SECONDS, FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "./config";
 import { LowerThird } from "./LowerThird";
 import { OutroCard } from "./OutroCard";
 import { QuoteCard } from "./QuoteCard";
@@ -23,6 +23,12 @@ export const RemotionRoot: React.FC = () => {
 				width={VIDEO_WIDTH}
 				height={VIDEO_HEIGHT}
 				schema={lowerThirdSchema}
+				// Frame rate is picked per render (Lower Third Generator's
+				// global setting); duration stays DURATION_SECONDS at any rate.
+				calculateMetadata={({ props }) => {
+					const fps = props.fps ?? FPS;
+					return { fps, durationInFrames: Math.round(DURATION_SECONDS * fps) };
+				}}
 				defaultProps={{
 					name: "Matt Jensen",
 					title: "Associate Technical Producer",

@@ -1,3 +1,4 @@
+import type { RenderSettings } from "./renderSettings";
 import type { Entry } from "./types";
 
 type RenderMessage =
@@ -9,6 +10,7 @@ export type RenderResult = { token: string; filename: string };
 
 export async function renderEntry(
 	entry: Entry,
+	settings: RenderSettings,
 	onProgress: (progress: number) => void,
 ): Promise<RenderResult> {
 	const res = await fetch("/api/render", {
@@ -20,6 +22,8 @@ export async function renderEntry(
 			title2: entry.hasTitle2 ? entry.title2 : "",
 			company: entry.company,
 			width: entry.hasCustomWidth ? entry.width : undefined,
+			resolution: settings.resolution,
+			fps: settings.fps,
 		}),
 	});
 

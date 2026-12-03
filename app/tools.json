@@ -22,5 +22,13 @@
     "href": "/teleprompter",
     "desc": "Upload or paste a talk track and read it back as a full-screen, scrollable teleprompter with a clean, readable format.",
     "visible": true
+  },
+  {
+    "id": "opening-title",
+    "name": "Opening Title Generator",
+    "icon": "OT",
+    "href": "/opening-title",
+    "desc": "Animate a one-to-four-line ServiceNow-brand opening title and render it as a 4K MOV with alpha, ready for Premiere Pro.",
+    "visible": true
   }
 ]

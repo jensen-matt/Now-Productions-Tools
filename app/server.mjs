@@ -73,7 +73,7 @@ function labelForGraphic(kind, fields) {
 	return "graphic";
 }
 
-// "Jane Q. Smith" -> "Smith, Jane_2026-03-12". Last word is the last name
+// "Jane Q. Smith" -> "Smith_Jane_2026-03-12". Last word is the last name
 // (trailing Jr/Sr/II/III/IV are skipped), first word is the first name.
 function lowerThirdBaseName(fullName) {
 	const clean = (s) => s.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "").replace(/\.+$/, "");
@@ -82,7 +82,7 @@ function lowerThirdBaseName(fullName) {
 	const d = new Date();
 	const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 	const people =
-		words.length > 1 ? `${words[words.length - 1]}, ${words[0]}` : words[0] || "untitled";
+		words.length > 1 ? `${words[words.length - 1]}_${words[0]}` : words[0] || "untitled";
 	return `${people}_${date}`;
 }
 

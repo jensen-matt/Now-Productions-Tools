@@ -6,6 +6,7 @@
 set -euo pipefail
 
 PM2_NAME="${1:-nowprod-tools}"
+SCRIPT_PATH="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 
 # Run from the repo root no matter where the script is called from.
 cd "$(dirname "$0")/.."
@@ -13,8 +14,13 @@ cd "$(dirname "$0")/.."
 # pm2/node installed via Homebrew or nvm may not be on PATH in non-login shells.
 export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.nvm/versions/node/$(ls "$HOME/.nvm/versions/node" 2>/dev/null | tail -1)/bin:$PATH"
 
-echo "→ Pulling latest changes..."
-git pull --ff-only
+if [ -z "${UPDATE_SH_PULLED:-}" ]; then
+	echo "→ Pulling latest changes..."
+	git pull --ff-only
+	# git pull replaces this file rather than editing it, so bash would keep
+	# running the old copy and miss any new steps. Restart as the new copy.
+	UPDATE_SH_PULLED=1 exec bash "$SCRIPT_PATH" "$@"
+fi
 
 echo "→ Installing dependencies..."
 npm install --no-audit --no-fund

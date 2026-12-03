@@ -128,6 +128,14 @@ export const App: React.FC = () => {
 					card per line, then edit any field — including adding a second
 					title line — before you render.
 				</p>
+				<a
+					className="link-button"
+					href="https://servicenow.sharepoint.com/:f:/r/sites/NowProductionsInternal/Shared%20Documents/03_Engineers/Assets/Lower%20Thirds?d=w96b5221719914e229c9b12f1fddddf04&csf=1&web=1&e=e4MnqP"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Lower Thirds Assets Folder ↗
+				</a>
 			</header>
 
 			<section className="roster-input">

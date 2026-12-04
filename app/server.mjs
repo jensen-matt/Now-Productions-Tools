@@ -107,7 +107,7 @@ function labelForGraphic(kind, fields) {
 
 // "Jane Q. Smith" -> "Smith_Jane_2026-03-12". Last word is the last name
 // (trailing Jr/Sr/II/III/IV are skipped), first word is the first name.
-function lowerThirdBaseName(fullName) {
+function lowerThirdBaseName(fullName, resolution, fps) {
 	const clean = (s) => s.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "").replace(/\.+$/, "");
 	const words = fullName.trim().split(/\s+/).map(clean).filter(Boolean);
 	while (words.length > 2 && /^(jr|sr|ii|iii|iv)$/i.test(words[words.length - 1])) words.pop();
@@ -115,7 +115,7 @@ function lowerThirdBaseName(fullName) {
 	const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 	const people =
 		words.length > 1 ? `${words[words.length - 1]}_${words[0]}` : words[0] || "untitled";
-	return `${people}_${date}`;
+	return `${people}_${resolution.toLowerCase()}_${fps}_${date}`;
 }
 
 function uniqueOutputPath(dir, name, { slug = true } = {}) {
@@ -179,7 +179,7 @@ app.post("/api/render", async (req, res) => {
 		return;
 	}
 
-	const outputLocation = uniqueOutputPath(RENDER_TMP_DIR, lowerThirdBaseName(name), { slug: false });
+	const outputLocation = uniqueOutputPath(RENDER_TMP_DIR, lowerThirdBaseName(name, resolution, fps), { slug: false });
 
 	res.writeHead(200, {
 		"Content-Type": "application/x-ndjson",

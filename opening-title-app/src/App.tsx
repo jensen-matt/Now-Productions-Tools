@@ -44,7 +44,7 @@ export const App: React.FC = () => {
 	const [showLogo, setShowLogo] = useState(true);
 	const [showBg, setShowBg] = useState(true);
 	const [fps, setFps] = useState<Fps>("29.97");
-	const [resolution, setResolution] = useState<Resolution>("4K");
+	const [resolution, setResolution] = useState<Resolution>("1080p");
 	const [bgImg, setBgImg] = useState<HTMLImageElement | null>(null);
 	const [customBgName, setCustomBgName] = useState<string | null>(null);
 	const [fontStatus, setFontStatus] = useState<FontStatus>({ kind: "loading", message: "Loading ServiceNow Sans…" });
@@ -161,7 +161,9 @@ export const App: React.FC = () => {
 		const [timescale, delta] = FPS_TIMING[fps];
 		const frames = Math.round((ANIM.duration * timescale) / delta);
 		const out = RESOLUTIONS[resolution];
-		const fileName = `OpeningTitle_${fileSlug(state.lines)}_${resolution}_${fps.replace(".", "")}.mov`;
+		const now = new Date();
+		const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+		const fileName = `OpeningTitle_${fileSlug(state.lines)}_${resolution.toLowerCase()}_${fps}_${date}.mov`;
 
 		// Ask where to save first, while still inside the click gesture.
 		type Picker = (opts: unknown) => Promise<FileSystemFileHandle>;

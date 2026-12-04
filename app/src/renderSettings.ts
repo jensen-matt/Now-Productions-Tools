@@ -13,4 +13,4 @@ export type Fps = (typeof FPS_OPTIONS)[number];
 export type RenderSettings = { resolution: Resolution; fps: Fps };
 
 // Matches what the generator rendered before these settings existed.
-export const DEFAULT_RENDER_SETTINGS: RenderSettings = { resolution: "1080p", fps: "30" };
+export const DEFAULT_RENDER_SETTINGS: RenderSettings = { resolution: "1080p", fps: "29.97" };
